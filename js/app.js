@@ -38,7 +38,7 @@
   function commit() {
     peek = peekId = null; const snap = JSON.stringify(state);
     if (history[at] !== snap) { history = history.slice(Math.max(0, at - 80), at + 1); history.push(snap); at = history.length - 1; }
-    if (!store.set('current', state) && !warned) { warned = true; toast(T('This browser is not keeping your work. Use Save as picture to keep a copy.')); }
+    if (!store.set('current', state) && !warned && !document.querySelector('dialog[open]')) { warned = true; toast(T('This browser is not keeping your work. Use Save as picture to keep a copy.')); }
     renderAll();
   }
   function travel(d) {
@@ -202,7 +202,7 @@
     if (!l || peek) {
       const p = Lessons.find(x => x.id === peekId), done = rows('done');
       return `<ul class="styles">${Lessons.map(x => `<li><button data-style="${x.id}" aria-pressed="${x === p}"><span class="name">${x.name}</span><span>${done.includes(x.id) ? T('Made it') : T(x.level)}, ${T('{0} steps', x.steps.length)}</span></button></li>`).join('')}</ul><p>${p ? p.about : T('Pick a style and build it step by step, or just play.')}</p>`
-        + (p ? `<div class="row push"><button class="solid" data-start="${p.id}">${T('Start')}</button><button data-keep="${p.id}">${T('Use this one')}</button><button data-unpeek>${T('Back to my flowers')}</button></div>` : '');
+        + (p ? `<div class="row push"><button class="solid" data-start="${p.id}">${T('Start')}</button><button data-keep="${p.id}">${T('Use this one')}</button><button data-unpeek>${T('My flowers')}</button></div>` : '');
     }
     const s = step(), crumbs = `<div class="crumbs"><span>${l.name}</span><div class="steps">${l.steps.map((x, i) => `<button data-step="${i}" aria-label="${T('Step {0}', i + 1)}: ${x.title}"${i === state.step ? ' aria-current="step"' : ''}><span${i === state.step ? ' class="mark"' : ''}>${i + 1}</span></button>`).join('')}</div></div>`;
     if (!s) return `${crumbs}<h2>${T('That is the basic shape.')}</h2><p>${T('Now make it yours: swap a colour, move a stem, or take one out. Then see what the coach notices.')}</p><div class="row push"><button class="solid" data-coach>${T('Ask the coach')}</button><button data-start="${l.id}">${T('Start over')}</button><button data-leave>${T('All styles')}</button></div>`;
@@ -286,7 +286,13 @@
   let toastTimer; function toast(t) { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('on'), 3200); }
 
   /* ---------- pointer ---------- */
-  const EDGE = { x: v => Math.round(clamp(v, 15, 885)), y: v => Math.round(clamp(v, 105, 900)) };  // the picture starts at 90
+  // The picture starts at 90. On a phone the menu covers its top, so enough of a flower to grab must stay below the menu.
+  function highest(it) {
+    if (!matchMedia('(max-width: 780px)').matches) return 105;
+    const f = byId[it.type], reach = (f.face ? f.r : f.len * .7) * it.scale;
+    return Math.max(105, toStage({ clientX: 0, clientY: document.querySelector('.bar').getBoundingClientRect().bottom + 16 })[1] - reach);
+  }
+  const EDGE = { x: v => Math.round(clamp(v, 15, 885)), y: (v, it) => Math.round(clamp(v, highest(it), 900)) };
   function toStage(e) { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [p.x, p.y]; }
   let drag = null;
   svg.addEventListener('pointerdown', e => {
@@ -297,11 +303,11 @@
       commit(); toast(T('{0} deleted. Undo brings it back.', byId[gone.type].name)); return;
     }
     const it = item(+h.dataset.id), [x, y] = toStage(e);
-    drag = { it, dx: it.x - x, dy: it.y - y, x: e.clientX, y: e.clientY, id: e.pointerId, moved: false }; svg.setPointerCapture(e.pointerId); svg.focus({ preventScroll: true });
+    drag = { it, dx: it.x - x, dy: it.y - y, x: e.clientX, y: e.clientY, id: e.pointerId, moved: false }; svg.setPointerCapture(e.pointerId); svg.focus({ preventScroll: true, focusVisible: false });
   });
   svg.addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id || (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5)) return;
-    const [x, y] = toStage(e); drag.it.x = EDGE.x(x + drag.dx); drag.it.y = EDGE.y(y + drag.dy); drag.moved = true; renderStage();
+    const [x, y] = toStage(e); drag.it.x = EDGE.x(x + drag.dx); drag.it.y = EDGE.y(y + drag.dy, drag.it); drag.moved = true; renderStage();
   });
   // A drag moves the flower; a tap opens it for changes.
   const endDrag = e => {
@@ -320,7 +326,7 @@
     if (over) {
       const [x, y] = toStage(e);  // a tall stem hangs from its tip
       if (!carry.it) { carry.it = make(carry.type, x, y); insert(carry.it); }
-      carry.it.x = EDGE.x(x); carry.it.y = EDGE.y(y); renderStage();
+      carry.it.x = EDGE.x(x); carry.it.y = EDGE.y(y, carry.it); renderStage();
     } else if (carry.it) { state.items = state.items.filter(i => i !== carry.it); carry.it = null; renderStage(); }
   });
   function endCarry(e) {
@@ -333,7 +339,7 @@
   function act(a) {
     const it = item(selected); if (!it) return; const i = state.items.indexOf(it);
     if (a === 'remove') { state.items.splice(i, 1); selected = null; }
-    if (a === 'copy') { const c = { ...it, id: nextId++, x: EDGE.x(it.x + 46), y: EDGE.y(it.y + 22) }; state.items.splice(i + 1, 0, c); selected = c.id; }
+    if (a === 'copy') { const c = { ...it, id: nextId++, x: EDGE.x(it.x + 46), y: EDGE.y(it.y + 22, it) }; state.items.splice(i + 1, 0, c); selected = c.id; }
     if (a === 'flip') it.flip = !it.flip;
     if (a === 'back' || a === 'forward') { const j = clamp(i + (a === 'back' ? -1 : 1), 0, state.items.length - 1); state.items.splice(i, 1); state.items.splice(j, 0, it); }
     commit();
@@ -345,7 +351,11 @@
     if (d.shelf) { shelf = d.shelf === 'step' ? null : d.shelf; renderTools(); }
     if (d.act) act(d.act);
     if (d.color) { const it = item(selected); it.color = lastColor[it.type] = d.color; commit(); }
-    if (d.vase && d.vase !== state.vase) { const dy = vase().h - Vases.byId[d.vase].h; state.vase = d.vase; state.vaseColor = (vase().colors || [null])[0]; state.items.forEach(i => { i.y = EDGE.y(i.y + dy); }); if (state.lesson && lesson().vase !== d.vase) { state.lesson = null; state.step = 0; toast(T('Back to free play. Undo returns to the lesson.')); } commit(); }
+    if (d.vase && d.vase !== state.vase) {
+      const ys = state.items.map(i => i.y), dy = clamp(vase().h - Vases.byId[d.vase].h, 105 - Math.min(...ys), 900 - Math.max(...ys));  // one shift for all keeps the shape
+      state.vase = d.vase; state.vaseColor = (vase().colors || [null])[0]; state.items.forEach(i => { i.y += dy; });
+      if (state.lesson && lesson().vase !== d.vase) { state.lesson = null; state.step = 0; toast(T('Back to free play. Undo returns to the lesson.')); } commit();
+    }
     if (d.vcolor) { state.vaseColor = d.vcolor; commit(); }
     if (d.mix) { const m = Vases.mixes.find(x => x.id === d.mix); applyMix(m); commit(); toast(T('Recoloured: {0}.', m.name)); }
     if (d.scene) { state.scene = d.scene; commit(); }
@@ -358,7 +368,7 @@
   $('lesson').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const l = lesson(), d = b.dataset, to = i => { state.step = i; selected = shelf = null; commit(); };
     if ('why' in d) { whyOpen = true; renderWall(); } if ('nexttip' in d) { tipNo++; whyOpen = false; renderWall(); }
-    if (d.style) { peekId = d.style; peek = finished(Lessons.find(x => x.id === peekId)); renderAll(); }
+    if (d.style) { deleting = false; peekId = d.style; peek = finished(Lessons.find(x => x.id === peekId)); renderAll(); }
     if ('unpeek' in d) { peek = peekId = null; renderAll(); }
     if (d.start || d.keep) startLesson(Lessons.find(x => x.id === (d.start || d.keep)), !!d.keep);
     if (d.step) to(+d.step); if ('leave' in d) { state.lesson = null; to(0); }
@@ -379,13 +389,13 @@
   window.addEventListener('keydown', e => {
     if (e.target.closest('dialog')) return; const k = e.key.toLowerCase(), it = item(selected);
     if (e.ctrlKey || e.metaKey) { if (k === 'z') { e.preventDefault(); travel(e.shiftKey ? 1 : -1); } if (k === 'y') { e.preventDefault(); travel(1); } if (k === 'd' && it) { e.preventDefault(); act('copy'); } return; }
-    if (k === 'escape') { if (menuOpen()) $('menu').hidePopover(); else if (deleting) setDeleting(false); else if (peek) travel(-1); else select(null); return; }
+    if (k === 'escape') { if (menuOpen()) $('menu').hidePopover(); else if (deleting) setDeleting(false); else if (peek) travel(-1); else if (view !== 'flowers') { const v = view; setView('flowers'); document.querySelector(`nav [data-view=${v}]`).focus(); } else select(null); return; }
     const onStage = document.activeElement === svg && !peek && !deleting;
     if (onStage && k === 'enter' && state.items.length) { e.preventDefault(); select(state.items[(state.items.indexOf(it) + 1) % state.items.length].id); toast(byId[item(selected).type].name); return; }
     if (!it) return;
     if (k === 'delete' || k === 'backspace') { e.preventDefault(); act('remove'); }
     const mv = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] }[k];
-    if (mv && onStage) { e.preventDefault(); const q = e.shiftKey ? 20 : 5; it.x = EDGE.x(it.x + mv[0] * q); it.y = EDGE.y(it.y + mv[1] * q); commit(); }
+    if (mv && onStage) { e.preventDefault(); const q = e.shiftKey ? 20 : 5; it.x = EDGE.x(it.x + mv[0] * q); it.y = EDGE.y(it.y + mv[1] * q, it); commit(); }
   });
 
   /* ---------- pictures and saving ---------- */
@@ -402,7 +412,7 @@
   $('namer').addEventListener('close', async () => {
     if ($('namer').returnValue !== 'ok') return; $('namer').returnValue = '';
     const entry = { id: Date.now(), name: $('save-name').value.trim() || T('Untitled'), state: JSON.parse(JSON.stringify(state)), thumb: await picture(.3).catch(() => '') };
-    toast(store.set('saved', [entry, ...rows('saved')]) ? T('Saved to My arrangements.') : T('Not saved: this browser is out of space. Delete an old one and try again.'));
+    toast(store.set('saved', [entry, ...rows('saved')]) ? T('Saved to My arrangements.') : T('Not saved. This browser is full or blocks saving. Delete an old one, or use Save as picture.'));
   });
   function renderSaved() {
     const s = rows('saved');
@@ -415,7 +425,7 @@
       const was = s.find(x => x.id === +b.dataset.open)?.state; $('saved').close(); if (!valid(was)) { toast(T('This arrangement is damaged and cannot be opened.')); return; }
       selected = shelf = null; deleting = false; setState(was); commit();
     }
-    if (b.dataset.del) { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = T('Really delete?'); return; } store.set('saved', s.filter(x => x.id !== +b.dataset.del)); renderSaved(); }
+    if (b.dataset.del) { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = T('Really delete?'); return; } store.set('saved', s.filter(x => x.id !== +b.dataset.del)); renderSaved(); ($('saved-list').querySelector('button') || $('saved').querySelector('[data-close]')).focus(); }
   });
 
   /* ---------- language, switches and windows ---------- */
@@ -451,6 +461,6 @@
   if (valid(last)) setState({ ...last, scene: last.scene || 'matcha' });
   else { state = { ...blank('bud', 'matcha'), vaseColor: '#f7efe6' }; insert(make('olive', 330, 330, '#748863', 1.5)); insert(make('peony', 520, 530, byId.peony.soft[1], 1.05)); }
   if (lesson()) tab = 'learn';
-  commit();
   if (store.get('welcomed', 0) !== 2) { openHelp(); store.set('welcomed', 2); }
+  commit();
 })();

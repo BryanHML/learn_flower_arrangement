@@ -27,6 +27,11 @@ function steps() {
   localStorage.setItem('posy.saved', JSON.stringify([{ id: 1, name: '<i>x</i>', thumb: '', state: { vase: 'bowl', vaseColor: null, wall: 'night', items: [], lesson: null, step: 0 } }, { id: 2, name: 'bad', thumb: '', state: { vase: 'bowl', items: [{ id: 1, type: 'rose' }] } }]));
   click('#open-saved'); check('names are shown as text', !$('#saved-list i')); click('[data-open="2"]'); check('a damaged save changes nothing', onStage() === 17);
   click('#open-saved'); click('[data-open="1"]'); check('an old save keeps its wall', stored().scene === 'night');
+  const heights = () => stored().items.map(i => i.y), gaps = a => a.map(y => y - a[0]).join();
+  click('[data-style=ikebana]'); click('[data-keep]'); const before = gaps(heights()); click('nav [data-view=vase]'); click('[data-vase=cylinder]');
+  check('a taller vase keeps the shape', stored().vase === 'cylinder' && gaps(heights()) === before && Math.min(...heights()) >= 105);
+  key(document.body, 'Escape'); check('Escape closes the vase panel', !$('[data-vase]') && document.activeElement === $('nav [data-view=vase]'));
+  click('#delete-tool'); click('[data-style=round]'); check('an example ends delete mode', !$('[data-done]')); click('[data-unpeek]');
   click('.lang'); ['learn', 'coach', 'flower'].forEach(t => click(`[data-tab=${t}]`)); ['vase', 'scene'].forEach(v => click(`nav [data-view=${v}]`)); check('Chinese is complete: ' + [...I18n.missing], !I18n.missing.size);
   document.title = 'RESULT' + JSON.stringify(out);
 }

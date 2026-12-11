@@ -41,7 +41,7 @@
     { id: 'hills', name: 'Misty hills', ledge: '#64717a', theme: theme('#d7dddf', '#1b2429', '#a7b3b9'),
       art: all('#e2e7e9') + path('M0 300C110 190 170 170 250 250S420 330 520 220S700 130 900 280V590H0Z', '#cbd4d8') + path('M0 400C140 300 260 330 360 390S600 330 700 340S840 400 900 360V590H0Z', '#adbac1') + path('M0 500C180 420 300 470 460 480S760 420 900 470V590H0Z', '#8d9ca5') },
     { id: 'moon', name: 'Full moon', ledge: '#1b2236', theme: theme('#232c46', '#ece9dc', '#55628a'),
-      art: all('#2c3653') + '<circle cx="585" cy="192" r="84" fill="#ece7d3"/>' + path('M0 470C170 380 330 430 470 460S760 390 900 440V590H0Z', '#232c46') },
+      art: all('#2c3653') + '<circle cx="270" cy="362" r="66" fill="#ece7d3"/>' + path('M0 470C170 380 330 430 470 460S760 390 900 440V590H0Z', '#232c46') },
     { id: 'gum', name: 'Gum trees', ledge: '#86715c', theme: theme('#ecdac6', '#33261a', '#c2a78b'),
       art: all('#e6c9ae') + path('M0 430C200 380 420 420 600 400S820 410 900 390V590H0Z', '#b5a98a') + [[110, 34], [238, 20], [655, 40], [790, 24]].map(trunk).join('') },
     { id: 'piggy', name: 'Piggy’s room', ledge: '#e6a9b5', gingham: true, theme: theme('#f7e0e4', '#45192a', '#dfa6b2'),

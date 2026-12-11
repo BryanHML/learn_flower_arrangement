@@ -78,7 +78,7 @@ window.ZH = {
     'Use Vase and Scene at the top to change the vase, the colours and the room around it.': '用上方的“花瓶”和“场景”，可以换花瓶、配色和周围的环境。',
     'Find everything else': '其他功能', 'More has your saved arrangements, pictures to share, deleting and this guide.': '“更多”里有已保存的作品、存为图片、删除花朵和这份说明。', 'Good to know': '小提示',
     'One bloom and one branch are enough.': '一朵花，一根枝，就够了。', 'Keep the biggest flowers low.': '最大的花，放低一点。', 'Put the greenery in first.': '先插叶材。', 'Sink some flowers deeper than others.': '让几朵花藏得深一些。', 'Let flowers get smaller as they reach outwards.': '越往外，花越小。',
-    'Start here': '从这里开始', 'A bit harder': '稍难一点', 'Made it': '已完成', '{0} steps': '{0} 步', 'Step {0}': '第 {0} 步', '. ': '。', 'Use this one': '就用这个', 'Back to my flowers': '回到我的花', '{0} of {1} in place': '已放好 {0} / {1}',
+    'Start here': '从这里开始', 'A bit harder': '稍难一点', 'Made it': '已完成', '{0} steps': '{0} 步', 'Step {0}': '第 {0} 步', '. ': '。', 'Use this one': '就用这个', 'My flowers': '我的花', '{0} of {1} in place': '已放好 {0} / {1}',
     'Also noticed': '另外', '{0} more notes': '还有 {0} 条', 'Left and right balance': '左右平衡', 'Lasts': '瓶插寿命', 'For this step': '这一步用的花', 'All year, {0} more': '全年都有，另外 {0} 种', 'Show all {0} flowers': '显示全部 {0} 种',
     'Colour': '颜色', 'Colour mixes': '配色', 'Or a plain wall': '或者纯色墙面', 'Back to free play. Undo returns to the lesson.': '已回到自由插花。按“撤销”可以回到课程。', 'Open {0}': '打开“{0}”',
     'Neutral colours': '素雅配色', 'Several colours together can get confusing, but muted ones blend. Yours are all pale, so it can work. Still let one lead.': '好几种颜色放在一起容易显得乱，但柔和的颜色可以融合。你的花都很浅，所以可行。仍然要让一种颜色当主角。',
@@ -115,7 +115,7 @@ window.ZH = {
     'Ribbon colour': '丝带颜色', 'Vase colour': '花瓶颜色', 'Colour {0}': '颜色 {0}', 'Any colour': '任意颜色',
     'Press any flower or leaf to delete it.': '点一下任意花朵或叶子，就能删除。', 'Done': '完成', 'Size': '大小', 'Turn': '旋转', 'Back': '后移', 'Forward': '前移', 'Flip': '翻转', 'Copy': '复制', 'Remove': '删除',
     '{0} deleted. Undo brings it back.': '已删除{0}。按“撤销”可以恢复。', 'Recoloured: {0}.': '已换色：{0}。', 'Your last arrangement is one Undo away.': '按一次“撤销”，就能回到上一个作品。', 'Cleared. Undo brings it back.': '已清空。按“撤销”可以恢复。',
-    'Picture saved to your downloads.': '图片已存到“下载”文件夹。', 'The picture could not be made. Try again.': '图片没有生成。请再试一次。', 'Saved to My arrangements.': '已保存到“我的作品”。', 'Not saved: this browser is out of space. Delete an old one and try again.': '没有保存：浏览器空间不够。删掉一个旧作品再试。',
+    'Picture saved to your downloads.': '图片已存到“下载”文件夹。', 'The picture could not be made. Try again.': '图片没有生成。请再试一次。', 'Saved to My arrangements.': '已保存到“我的作品”。', 'Not saved. This browser is full or blocks saving. Delete an old one, or use Save as picture.': '没有保存。浏览器空间已满，或不允许保存。请删掉一个旧作品，或用“存为图片”。',
     'Arrangement': '作品', 'Untitled': '未命名', 'Delete': '删除', 'Really delete?': '确定删除？', 'Nothing here yet. Save an arrangement and it will show up here, in this browser.': '这里还没有作品。保存之后，就会出现在这里（只存在这个浏览器里）。',
 
     'p. {0}': '第 {0} 页', 'Source: {0}': '来源：{0}',
