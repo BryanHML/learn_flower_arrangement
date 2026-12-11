@@ -90,8 +90,10 @@
 
     /* real life */
     const types = [...new Set(items.map(i => i.type))], common = MONTHS.map((_, i) => i + 1).filter(mo => types.every(t => byId[t].season.includes(mo)));
+    // Warm seasons run past December, so start the list where the season starts.
+    const start = common.findIndex(m => !common.includes((m + 10) % 12 + 1)), run = [...common.slice(start), ...common.slice(0, start)];
     if (common.length === 12) add('info', 'In season', 'You can find all of these all year.');
-    else if (common.length) add('info', 'In season together', 'You could buy all of these fresh in {0}.', null, I18n.listOf(common.map(x => T(MONTHS[x - 1]))));
+    else if (common.length) add('info', 'In season together', 'In Melbourne, you could buy all of these fresh in {0}.', null, I18n.listOf(run.map(x => T(MONTHS[x - 1]))));
     else add('info', 'Different seasons', 'These do not naturally flower at the same time. It is fine here, but hard to copy with fresh flowers.', [['ark', 12]]);
     const bad = types.filter(t => ['bad', 'danger'].includes(byId[t].pets[0]));
     if (types.includes('lily')) { add('danger', 'Lilies are deadly to cats', 'Never bring real ones into a home with a cat. Pollen and vase water are dangerous too.'); notes.unshift(notes.pop()); }

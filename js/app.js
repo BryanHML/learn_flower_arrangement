@@ -200,7 +200,7 @@
     const it = item(selected); if (it) cardType = it.type; const f = byId[cardType], M = 'JFMAMJJASOND';
     $('flower').innerHTML = `${tip('Click any flower in the picture to read about it here.')}<div class="portrait">${thumb(f.id, it ? it.color : colorFor(f.id))}</div><h3 class="big">${f.name}</h3><p class="role">${ROLES[f.role]}</p><p>${f.tip}</p>
       <h4>${T('Season')}</h4><div class="months" aria-hidden="true">${[...M].map((m, i) => `<span class="${f.season.includes(i + 1) ? 'on' : ''}">${I18n.lang === 'zh' ? i + 1 : m}</span>`).join('')}</div><p>${f.seasonText}</p>
-      <h4>${T('Lasts in a vase')}</h4><p>${f.life}</p><h4>${T('Looking after it')}</h4><p>${f.care}</p><h4>${T('Pets')}</h4><p class="pets ${f.pets[0]}">${T('{0}.', f.pets[1])}</p><p class="small">${T('Seasons are for the northern hemisphere and vary by place. For pet safety, check with your vet.')}</p>`;
+      <h4>${T('Lasts in a vase')}</h4><p>${f.life}</p><h4>${T('Looking after it')}</h4><p>${f.care}</p><h4>${T('Pets')}</h4><p class="pets ${f.pets[0]}">${T('{0}.', f.pets[1])}</p><p class="small">${T('Seasons are a guide for Melbourne and vary from year to year. For pet safety, check with your vet.')}</p>`;
   }
   function renderAll() { renderStage(); renderPalette(); renderVases(); renderInspector(); renderStyles(); renderCoach(); renderFlower(); $('undo').disabled = at <= 0; $('redo').disabled = at >= history.length - 1; $('clear').disabled = $('delete-tool').disabled = !state.items.length; }
   function setDeleting(on) {
