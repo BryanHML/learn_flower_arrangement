@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t>可爱小猪猪花店 · Cute Little Piggy Flower Shop</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M8 18C5 9 8 5 11 5C16 6 20 10 21 14ZM40 18C43 9 40 5 37 5C32 6 28 10 27 14Z' fill='%23f2a3b9'/%3E%3Cellipse cx='24' cy='27' rx='19' ry='17' fill='%23fac9d6'/%3E%3Cellipse cx='24' cy='31' rx='8' ry='5.8' fill='%23f2a3b9'/%3E%3Cellipse cx='21' cy='31' rx='1.5' ry='2.2' fill='%23a04a73'/%3E%3Cellipse cx='27' cy='31' rx='1.5' ry='2.2' fill='%23a04a73'/%3E%3Ccircle cx='15.5' cy='23.5' r='2' fill='%23453f5c'/%3E%3Ccircle cx='32.5' cy='23.5' r='2' fill='%23453f5c'/%3E%3Ccircle cx='11' cy='30' r='2.8' fill='%23f7adc0'/%3E%3Ccircle cx='37' cy='30' r='2.8' fill='%23f7adc0'/%3E%3Cg transform='translate(35 11)'%3E%3Cg fill='%23fff' stroke='%23d8c5f0' stroke-width='.8'%3E%3Ccircle cy='-4.4' r='3.4'/%3E%3Ccircle cx='4.2' cy='-1.4' r='3.4'/%3E%3Ccircle cx='2.6' cy='3.6' r='3.4'/%3E%3Ccircle cx='-2.6' cy='3.6' r='3.4'/%3E%3Ccircle cx='-4.2' cy='-1.4' r='3.4'/%3E%3C/g%3E%3Ccircle r='2.8' fill='%23fbe08f'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <h1><svg aria-hidden='true' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path d='M8 18C5 9 8 5 11 5C16 6 20 10 21 14ZM40 18C43 9 40 5 37 5C32 6 28 10 27 14Z' fill='#f2a3b9'/><ellipse cx='24' cy='27' rx='19' ry='17' fill='#fac9d6'/><ellipse cx='24' cy='31' rx='8' ry='5.8' fill='#f2a3b9'/><ellipse cx='21' cy='31' rx='1.5' ry='2.2' fill='#a04a73'/><ellipse cx='27' cy='31' rx='1.5' ry='2.2' fill='#a04a73'/><circle cx='15.5' cy='23.5' r='2' fill='#453f5c'/><circle cx='32.5' cy='23.5' r='2' fill='#453f5c'/><circle cx='11' cy='30' r='2.8' fill='#f7adc0'/><circle cx='37' cy='30' r='2.8' fill='#f7adc0'/><g transform='translate(35 11)'><g fill='#fff' stroke='#d8c5f0' stroke-width='.8'><circle cy='-4.4' r='3.4'/><circle cx='4.2' cy='-1.4' r='3.4'/><circle cx='2.6' cy='3.6' r='3.4'/><circle cx='-2.6' cy='3.6' r='3.4'/><circle cx='-4.2' cy='-1.4' r='3.4'/></g><circle r='2.8' fill='#fbe08f'/></g></svg><span><span lang="zh-CN">可爱小猪猪花店</span><small>Cute Little Piggy Flower Shop</small></span></h1>
+  <div class="bar-group">
+    <button id="undo" data-t data-ta="title" title="Undo (Ctrl+Z)">Undo</button>
+    <button id="redo" data-t data-ta="title" title="Redo (Ctrl+Y)">Redo</button>
+    <button id="delete-tool" data-t aria-pressed="false" data-ta="title" title="Turn on, then press a flower to delete it">Delete flowers</button>
+    <button id="clear" data-t>Clear all</button>
+  </div>
+  <div class="bar-group">
+    <button class="switch lang" role="switch" aria-checked="false" aria-label="Chinese 中文"><span>EN</span><i></i><span>中文</span></button>
+    <button class="switch tips-switch" role="switch" aria-checked="true"><span data-t>Tips</span><i></i></button>
+    <button id="help" data-t>How to use</button>
+    <button id="open-saved" data-t>My arrangements</button>
+    <button id="export" data-t>Save as picture</button>
+    <button id="save" class="primary" data-t>Save</button>
+  </div>
+</header>
+
+<main>
+  <aside class="shelf" data-ta="aria-label" aria-label="Materials">
+    <div class="tabs" role="tablist" data-tabs="shelf">
+      <button role="tab" data-t data-tab="stems" aria-selected="true">Stems</button>
+      <button role="tab" data-t data-tab="vases" aria-selected="false">Vase</button>
+      <button role="tab" data-t data-tab="colours" aria-selected="false">Colours</button>
+    </div>
+    <div class="panel" data-panel="stems"><p class="tip" data-t>Click a flower to add it, or drag it into the picture.</p><div id="tone" class="seg" role="group" data-ta="aria-label" aria-label="Flower colours"><button data-t data-tone="soft">Pastel</button><button data-t data-tone="bright">Bright</button></div><div id="palette"></div></div>
+    <div class="panel" data-panel="vases" hidden>
+      <h2 data-t>Vase</h2><p class="tip" data-t>You can change the vase at any time and your flowers stay. In a lesson, a different vase takes you back to free play.</p><div id="vases" class="cards"></div>
+      <div id="vase-colors"></div>
+    </div>
+    <div class="panel" data-panel="colours" hidden>
+      <h2 data-t>Pastel mixes</h2><p class="tip" data-t>One press recolours the whole arrangement. Not for you? Press Undo.</p><div id="mixes"></div>
+      <h2 data-t>Wall</h2><div id="walls" class="swatches"></div>
+    </div>
+  </aside>
+
+  <section class="studio" data-ta="aria-label" aria-label="Your arrangement">
+    <svg id="stage" viewBox="0 0 900 960" xmlns="http://www.w3.org/2000/svg" tabindex="0" role="application" data-ta="aria-label" aria-label="Arrangement. Drag flowers to move them. With one selected, use the arrow keys to move it and Delete to remove it.">
+      <defs>
+        <radialGradient id="shade"><stop offset=".55" stop-color="#6a4a68" stop-opacity=".6"/><stop offset="1" stop-color="#6a4a68" stop-opacity="0"/></radialGradient>
+        <linearGradient id="glass" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".16" stop-color="#fff" stop-opacity=".1"/><stop offset=".8" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
+        <linearGradient id="round" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5a4a70" stop-opacity=".14"/><stop offset=".3" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#5a4a70" stop-opacity="0"/><stop offset="1" stop-color="#5a4a70" stop-opacity=".26"/></linearGradient>
+        <radialGradient id="glow" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <defs id="flower-defs"></defs>
+      <g id="room"></g><g id="vase-back"></g><g id="stems"></g><g id="vase-front"></g><g id="front-stems"></g><g id="heads"></g><g id="guides"></g>
+    </svg>
+    <p id="empty" data-t>Drag a flower here, or click one to add it.</p>
+    <div id="inspector"></div>
+    <div id="toast" role="status"></div>
+  </section>
+
+  <aside class="learn" data-ta="aria-label" aria-label="Learn">
+    <div class="tabs" role="tablist" data-tabs="learn">
+      <button role="tab" data-t data-tab="styles" aria-selected="true">Styles</button>
+      <button role="tab" data-t data-tab="coach" aria-selected="false">Coach</button>
+      <button role="tab" data-t data-tab="flower" aria-selected="false">Flower</button>
+    </div>
+    <div class="panel" data-panel="styles" id="styles"></div>
+    <div class="panel" data-panel="coach" id="coach" hidden></div>
+    <div class="panel" data-panel="flower" id="flower" hidden></div>
+  </aside>
+</main>
+
+<dialog id="welcome" aria-labelledby="welcome-title">
+  <div class="dialog-head"><h2 id="welcome-title" data-t>Welcome to 可爱小猪猪花店</h2><button class="switch lang" role="switch" aria-checked="false" aria-label="Chinese 中文"><span>EN</span><i></i><span>中文</span></button></div>
+  <p data-t>A little place to play with flowers and learn real arranging skills.</p>
+  <ul class="how">
+    <li><span class="how-icon" data-icon="rose" data-shade="0"></span><div><h3 data-t>Add flowers</h3><p data-t>Click a flower on the left, or drag it into the picture.</p></div></li>
+    <li><span class="how-icon" data-icon="gerbera" data-shade="0"></span><div><h3 data-t>Move and change them</h3><p data-t>Drag a flower to move it. Click it to change its colour, size or angle.</p></div></li>
+    <li><span class="how-icon" data-icon="anemone" data-shade="0"></span><div><h3 data-t>Delete a flower</h3><p data-t>Press Delete flowers at the top, then press any flower. Undo brings it back.</p></div></li>
+    <li><span class="how-icon" data-icon="hydrangea" data-shade="0"></span><div><h3 data-t>Change the mood</h3><p data-t>Pick a vase, a wall or a whole pastel mix on the left.</p></div></li>
+    <li><span class="how-icon" data-icon="peony" data-shade="0"></span><div><h3 data-t>Learn a style</h3><p data-t>Press Start on a style and follow the steps. The + circles show where flowers go.</p></div></li>
+    <li><span class="how-icon" data-icon="dahlia" data-shade="2"></span><div><h3 data-t>Ask the coach</h3><p data-t>The Coach tab looks at your height, balance and colours and suggests what to try.</p></div></li>
+  </ul>
+  <div class="welcome-foot"><button class="switch tips-switch" role="switch" aria-checked="true"><i></i><span data-t>Show tips while I work</span></button><button class="primary" id="start-arranging" data-t>Start arranging</button></div>
+  <p class="small" data-t>You can open this again with How to use, at the top.</p>
+</dialog>
+<dialog id="saved">
+  <div class="dialog-head"><h2 data-t>My arrangements</h2><button id="close-saved" data-t>Close</button></div>
+  <div id="saved-list"></div>
+</dialog>
+<dialog id="namer">
+  <form method="dialog">
+    <h2 data-t>Save arrangement</h2>
+    <label><span data-t>Name</span> <input id="save-name" maxlength="60" autocomplete="off"></label>
+    <div class="dialog-actions"><button value="cancel" type="button" id="cancel-save" data-t>Cancel</button><button class="primary" value="ok" data-t>Save</button></div>
+  </form>
+</dialog>
+
+<script src="js/flowers.js"></script>
+<script src="js/vases.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/zh.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/coach.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
