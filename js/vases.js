@@ -52,23 +52,13 @@
     return `<path d="${d}" fill="${color}"/><path d="${d}" fill="url(#round)"/><path d="${d}" fill="url(#glow)" opacity=".6"/><path d="M${-m} ${-v.h}A${m} ${v.ry} 0 0 0 ${m} ${-v.h}" fill="none" stroke="${light(color, .4)}" stroke-width="3"/>`;
   }
 
-  const walls = [
-    { id: 'sky', name: 'Powder blue', wall: '#d6e5f5', table: '#faeee6' },
-    { id: 'lilac', name: 'Lilac', wall: '#e3dcf5', table: '#fbf1ea' },
-    { id: 'blush', name: 'Blush', wall: '#fadfe3', table: '#fdf4ec' },
-    { id: 'sage', name: 'Mint', wall: '#d5ebe0', table: '#fbf0e6' },
-    { id: 'butter', name: 'Butter', wall: '#fcf0cd', table: '#f6ddd3' },
-    { id: 'peach', name: 'Peach', wall: '#fce0d0', table: '#fdf5e9' },
-    { id: 'plaster', name: 'Cream', wall: '#f6f1ea', table: '#e3d6ea' },
-    { id: 'night', name: 'Night', wall: '#26343a', table: '#14191c' }
-  ];
   /* One-click pastel mixes. Each flower moves to its own closest shade, so colours stay believable. */
   const mixes = [
-    { id: 'sorbet', name: 'Sorbet', colors: ['#f7bfd1', '#f9c9ae', '#fdeebf'], vase: '#f7efe6', wall: 'sky' },
-    { id: 'hydrangea', name: 'Hydrangea', colors: ['#b8cdf2', '#d5c5ee', '#f8f1f4'], vase: '#f7efe6', wall: 'blush' },
-    { id: 'lemon', name: 'Lemon and lilac', colors: ['#fceaae', '#d9c7ee', '#fbf3e6'], vase: '#d8cdef', wall: 'sage' },
-    { id: 'blush', name: 'Blush and cream', colors: ['#f7c1cc', '#fbe1d8', '#fbf3ea'], vase: '#f7c9d4', wall: 'lilac' },
-    { id: 'peach', name: 'Peach and mint', colors: ['#fbccaa', '#fbe1d1', '#d3eac9'], vase: '#c8e1d6', wall: 'butter' }
+    { id: 'sorbet', name: 'Sorbet', colors: ['#f7bfd1', '#f9c9ae', '#fdeebf'], vase: '#f7efe6' },
+    { id: 'hydrangea', name: 'Hydrangea', colors: ['#b8cdf2', '#d5c5ee', '#f8f1f4'], vase: '#f7efe6' },
+    { id: 'lemon', name: 'Lemon and lilac', colors: ['#fceaae', '#d9c7ee', '#fbf3e6'], vase: '#d8cdef' },
+    { id: 'blush', name: 'Blush and cream', colors: ['#f7c1cc', '#fbe1d8', '#fbf3ea'], vase: '#f7c9d4' },
+    { id: 'peach', name: 'Peach and mint', colors: ['#fbccaa', '#fbe1d1', '#d3eac9'], vase: '#c8e1d6' }
   ];
-  window.Vases = { list, byId, back, front, walls, mixes };
+  window.Vases = { list, byId, back, front, mixes };
 })();

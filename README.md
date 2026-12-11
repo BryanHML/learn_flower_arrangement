@@ -6,19 +6,21 @@ A little place to play with flowers and learn real arranging skills, in your bro
 
 **[Open the app](https://bryanhml.github.io/learn_flower_arrangement/)**
 
-![The app in English, with a round arrangement in a fishbowl vase](screenshot.png)
+![A lesson step in English: a fishbowl vase with two spots left to fill](screenshot.png)
 
 ## What you can do
 
 - **Arrange** 22 kinds of flowers and greenery, and change their colour, size and angle.
-- **Set the scene** with 6 vases or a hand-tied bunch, 8 wall colours and 5 pastel mixes.
+- **Choose a vase** from 6 shapes or a hand-tied bunch, with 5 colour mixes.
+- **Change the scene** behind it: 12 places, from a matcha alcove to a Melbourne laneway, or 8 plain walls.
+- **Follow the seasons** along the year line. Tap a month to see what is in flower in Melbourne.
 - **Learn a style** step by step: Round, Hand-tied, Asymmetrical or Ikebana.
 - **Ask the coach** for feedback on height, balance and colour.
-- **Look up a flower** to see when it is in season in Melbourne, how long it lasts, how to care for it and whether it is safe for pets.
+- **Look up a flower** to see its season, how long it lasts, how to care for it and whether it is safe for pets.
 - **Keep your work** by saving it in the app or exporting it as a PNG picture.
 - **Switch language** between English and Chinese at any time.
 
-![The welcome screen in Chinese](screenshot-chinese.png)
+![The app in Chinese with the Misty hills scene](screenshot-chinese.png)
 
 ## Where the teaching comes from
 
@@ -32,6 +34,12 @@ Arrangements are saved in your own browser. They do not sync between devices, an
 
 Download this repository and open `index.html`. There is nothing to install or build.
 
+To run the checks you need [Node](https://nodejs.org):
+
+```bash
+for f in test/*.test.js; do node "$f" || break; done
+```
+
 ## Files
 
 | File | What it does |
@@ -39,9 +47,12 @@ Download this repository and open `index.html`. There is nothing to install or b
 | `index.html` | Page layout and dialogs |
 | `styles.css` | All styling |
 | `js/flowers.js` | Flower drawings, colours, seasons and care notes |
-| `js/vases.js` | Vases, walls and pastel mixes |
+| `js/vases.js` | Vases and colour mixes |
+| `js/scenes.js` | Scenes, plain walls and their page colours |
 | `js/lessons.js` | Guided styles and their sources |
 | `js/coach.js` | Feedback on an arrangement |
 | `js/zh.js` | Chinese text |
 | `js/i18n.js` | Language switching |
-| `js/app.js` | Dragging, editing, saving and export |
+| `js/app.js` | Panels, dragging, editing, saving and export |
+| `fonts/` | Hanken Grotesk, under the SIL Open Font License |
+| `test/` | Checks for lessons, scenes and Chinese text |

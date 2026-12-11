@@ -56,7 +56,6 @@
   const dot = (x, y, r, f, extra = '') => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="${f}"${extra}/>`;
   const line = (x1, y1, x2, y2, c, w) => `<path d="M${n1(x1)} ${n1(y1)}L${n1(x2)} ${n1(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
   const at = (x, y, rot, s, inner) => `<g transform="translate(${n1(x)} ${n1(y)}) rotate(${n1(rot)}) scale(${+s.toFixed(2)})">${inner}</g>`;
-  const GREEN = '#5d8050';
 
   /* ---------- drawings: each returns {defs, body} ---------- */
   const draw = {
@@ -147,7 +146,7 @@
           const t = .45 + r() * .55, bx = x * t, by = y0 + (y - y0) * t, ex = bx + (r() - .5) * 34, ey = by - r() * 22;
           st += line(bx, by, ex, ey, '#8ba67e', .7);
           const s = 3 + r() * 2.2;
-          fl += ring(5, r() * 72, () => '').length ? `<g transform="translate(${n1(ex)} ${n1(ey)})">${[0, 72, 144, 216, 288].map(q => `<ellipse transform="rotate(${q})" cy="${n1(-s * .6)}" rx="${n1(s * .55)}" ry="${n1(s * .7)}" fill="${k % 3 ? c : light(c, .5)}" stroke="${deep(c, .28)}" stroke-width=".35"/>`).join('')}<circle r="${n1(s * .28)}" fill="${deep(c, .2)}"/></g>` : '';
+          r(); fl += `<g transform="translate(${n1(ex)} ${n1(ey)})">${[0, 72, 144, 216, 288].map(q => `<ellipse transform="rotate(${q})" cy="${n1(-s * .6)}" rx="${n1(s * .55)}" ry="${n1(s * .7)}" fill="${k % 3 ? c : light(c, .5)}" stroke="${deep(c, .28)}" stroke-width=".35"/>`).join('')}<circle r="${n1(s * .28)}" fill="${deep(c, .2)}"/></g>`;
         }
       }
       return { defs: '', body: line(0, 0, 0, -45, '#7f9b72', 1.6) + st + fl };
@@ -261,16 +260,16 @@
       season: ALL, seasonText: 'All year from florists; garden roses late spring to autumn', life: '7–10 days', pets: ['ok', 'Not toxic, but watch the thorns'],
       care: 'Peel off bruised outer "guard" petals. Recut the stems and take off any leaf that would sit under water.', tip: 'Works in almost any style. Vary how open each one is.' },
     { id: 'peony', name: 'Peony', role: 'focal', r: 63, leaves: true, colors: ['#f0a9bd', '#fbeee9', '#d63f74', '#f08a78', '#8f1f3f'],
-      season: [10, 11, 12], seasonText: 'Late spring to early summer', life: '5–7 days', pets: ['bad', 'Toxic to cats and dogs'],
+      season: [10, 11, 12], seasonText: 'Mid spring to early summer', life: '5–7 days', pets: ['bad', 'Toxic to cats and dogs'],
       care: 'Buy them when the bud feels like a soft marshmallow. They open fast in a warm room.', tip: 'Very large once open, so two or three can carry a whole vase.' },
     { id: 'sunflower', name: 'Sunflower', role: 'focal', r: 66, leaves: true, colors: ['#f4b51e', '#e2791c', '#f6dc83', '#9c3a1c'],
       season: [12, 1, 2, 3], seasonText: 'Summer to early autumn', life: '6–10 days', pets: ['ok', 'Not toxic'],
       care: 'Thirsty and heavy. Use a sturdy vase and check the water every day.', tip: 'The dark centre is a strong focal point. Turn some heads sideways so they do not all stare forward.' },
     { id: 'dahlia', name: 'Dahlia', role: 'focal', r: 60, colors: ['#a8234a', '#e8734a', '#f2c9b0', '#f1b93c', '#6b1f3e', '#e58fb4'],
-      season: [12, 1, 2, 3, 4], seasonText: 'Summer to autumn', life: '4–6 days', pets: ['bad', 'Mildly toxic to cats and dogs'],
+      season: [12, 1, 2, 3, 4], seasonText: 'Summer to mid autumn', life: '4–6 days', pets: ['bad', 'Mildly toxic to cats and dogs'],
       care: 'Buy them fully open: they hardly open further once cut. Change the water daily.', tip: 'The neat geometry of the petals looks best against loose, airy fillers.' },
     { id: 'hydrangea', name: 'Hydrangea', role: 'focal', r: 73, colors: ['#8fa9dc', '#f0f2e4', '#d59bc6', '#b7cf9b', '#7b6fc0'],
-      season: [12, 1, 2, 3, 4], seasonText: 'Summer to autumn', life: '5–12 days', pets: ['bad', 'Toxic to cats and dogs'],
+      season: [12, 1, 2, 3, 4], seasonText: 'Summer to mid autumn', life: '5–12 days', pets: ['bad', 'Toxic to cats and dogs'],
       care: 'If it wilts, sink the whole head in cool water for half an hour. It drinks through its petals.', tip: 'Fills a lot of space. Place it low, near the rim, and let finer flowers rise out of it.' },
     { id: 'lily', name: 'Lily', role: 'focal', r: 72, colors: ['#fbf4ee', '#ee9fb8', '#f0903c', '#f5d560'],
       season: ALL, seasonText: 'All year from florists; summer in gardens', life: '7–14 days', pets: ['danger', 'Deadly to cats: petals, pollen and even the vase water can cause kidney failure. Not listed as toxic to dogs'],
@@ -280,25 +279,25 @@
       season: [8, 9, 10, 11], seasonText: 'Late winter to spring', life: '5–7 days', pets: ['bad', 'Toxic to cats and dogs'],
       care: 'Soft, hollow stems: use shallow water and change it often.', tip: 'The stems curve by themselves. Let a few wander above the main group.' },
     { id: 'tulip', name: 'Tulip', role: 'support', r: 36, leaves: true, colors: ['#e2506a', '#f3c23f', '#f5e9e6', '#8d4a9b', '#ef8a4e'],
-      season: [6, 7, 8, 9, 10], seasonText: 'Winter to spring', life: '5–7 days', pets: ['bad', 'Toxic to cats and dogs, the bulb most of all'],
+      season: [6, 7, 8, 9, 10], seasonText: 'Winter to mid spring', life: '5–7 days', pets: ['bad', 'Toxic to cats and dogs, the bulb most of all'],
       care: 'They keep growing in the vase and lean towards light. Use cold, shallow water.', tip: 'Place them a little lower than you want, because they will stretch.' },
     { id: 'carnation', name: 'Carnation', role: 'support', r: 43, colors: ['#f0a3ad', '#c93245', '#f7efe6', '#e8b58f', '#b088c4'],
       season: ALL, seasonText: 'All year', life: '11–17 days', pets: ['bad', 'Mildly toxic to cats and dogs'],
       care: 'Cut between the bumps on the stem, not through them, so it can drink.', tip: 'Cheap and long-lasting, so ideal for practice. Group three together to look like one big ruffled bloom.' },
     { id: 'anemone', name: 'Anemone', role: 'support', r: 43, colors: ['#f6f1f2', '#5c57b8', '#c92c50', '#d98fc0'],
-      season: [6, 7, 8, 9, 10], seasonText: 'Winter to spring', life: '5–7 days', pets: ['bad', 'A buttercup relative: treat it as toxic to cats and dogs'],
+      season: [6, 7, 8, 9, 10], seasonText: 'Winter to mid spring', life: '5–7 days', pets: ['bad', 'A buttercup relative: treat it as toxic to cats and dogs'],
       care: 'They open in light and close at night. Keep them cool, in shallow water.', tip: 'The near-black centre adds contrast. Repeat it in two or three places.' },
     { id: 'gerbera', name: 'Gerbera', role: 'support', r: 50, colors: ['#ee6a4b', '#f2b632', '#ec8fae', '#fbf1e4', '#b81f3f'],
       season: ALL, seasonText: 'All year', life: '7–12 days', pets: ['ok', 'Not toxic'],
       care: 'Hairy stems rot in deep water. Keep only a few centimetres in the vase.', tip: 'Bold and graphic. Clear shapes look good in small numbers.' },
     // filler
-    { id: 'gyp', name: "Baby's breath", role: 'filler', len: 125, half: 52, colors: ['#fdfdfb', '#f3cfd8', '#cbd6ee'],
+    { id: 'gyp', name: "Baby's breath", role: 'filler', len: 146, half: 52, colors: ['#fdfdfb', '#f3cfd8', '#cbd6ee'],
       season: ALL, seasonText: 'All year', life: '7–10 days', pets: ['ok', 'Not toxic (ASPCA), though it can still upset a stomach'],
       care: 'Trim and change the water. It also dries well hung upside down.', tip: 'Use it as a soft cloud between flowers, or on its own in a big mass.' },
-    { id: 'wax', name: 'Waxflower', role: 'filler', len: 135, half: 56, colors: ['#f2bccb', '#fbf5f0', '#cf6d98'],
+    { id: 'wax', name: 'Waxflower', role: 'filler', len: 150, half: 56, colors: ['#f2bccb', '#fbf5f0', '#cf6d98'],
       season: [6, 7, 8, 9], seasonText: 'Winter to early spring', life: '10–14 days', pets: ['ask', 'Not listed by the ASPCA, so keep it out of reach'],
       care: 'Keep it away from ripening fruit, which makes the little flowers drop.', tip: 'Adds fine texture and a light citrus scent when the leaves are brushed.' },
-    { id: 'chamomile', name: 'Chamomile', role: 'filler', len: 138, half: 48, colors: ['#fffdf5', '#f6e7a8'],
+    { id: 'chamomile', name: 'Chamomile', role: 'filler', len: 145, half: 48, colors: ['#fffdf5', '#f6e7a8'],
       season: [11, 12, 1, 2], seasonText: 'Late spring to summer', life: '5–8 days', pets: ['bad', 'Toxic to cats and dogs'],
       care: 'Strip the feathery lower leaves, which foul the water quickly.', tip: 'Gives a just-picked meadow look. Let it stand a little above the main flowers.' },
     { id: 'hypericum', name: 'Hypericum berry', role: 'filler', len: 135, half: 45, colors: ['#c8443a', '#e9a487', '#b9c46a', '#f1e4c9'],
@@ -309,10 +308,10 @@
       season: [11, 12, 1, 2, 3], seasonText: 'Late spring to early autumn', life: '5–10 days', pets: ['bad', 'Toxic to cats and dogs'],
       care: 'Hollow stems. Recut, then get them into deep water quickly.', tip: 'Draws the eye up. Set the height with these before adding anything else.' },
     { id: 'snapdragon', name: 'Snapdragon', role: 'line', len: 206, half: 28, colors: ['#f3a08c', '#f4cf57', '#f7efe8', '#c9386b', '#b277b6'],
-      season: [10, 11, 12, 1, 2, 3], seasonText: 'Spring to early autumn', life: '6–14 days', pets: ['ok', 'Not toxic'],
+      season: [10, 11, 12, 1, 2, 3], seasonText: 'Mid spring to early autumn', life: '6–14 days', pets: ['ok', 'Not toxic'],
       care: 'Keep them upright: the tips bend upwards if the stems lie flat.', tip: 'Place at different heights so the spikes do not form a fence.' },
-    { id: 'cherry', name: 'Cherry branch', role: 'line', len: 243, half: 50, colors: ['#f5c3d0', '#fcf3f0', '#e88aa6'],
-      season: [8, 9, 10], seasonText: 'Late winter to spring', life: '7–14 days', pets: ['bad', 'Toxic to cats and dogs'],
+    { id: 'cherry', name: 'Cherry branch', role: 'line', len: 250, half: 50, colors: ['#f5c3d0', '#fcf3f0', '#e88aa6'],
+      season: [8, 9, 10], seasonText: 'Late winter to mid spring', life: '7–14 days', pets: ['bad', 'Toxic to cats and dogs'],
       care: 'Cut the woody end at a steep angle and split it a little so it can drink.', tip: 'One good branch can be the whole design. Look for its natural curve first.' },
     // greenery
     { id: 'eucalyptus', name: 'Eucalyptus', role: 'green', len: 200, half: 40, colors: ['#93aea0', '#7c9d86', '#a9b8ad'],
@@ -371,5 +370,5 @@
     return id;
   }
 
-  window.Flowers = { list, byId, use, mix, light, deep, hexToRgb, rgbToHsl, ROLES: { focal: 'Focal', support: 'Supporting', filler: 'Filler', line: 'Line', green: 'Greenery' }, STEM: GREEN };
+  window.Flowers = { list, byId, use, light, deep, hexToRgb, rgbToHsl, ROLES: { focal: 'Focal', support: 'Supporting', filler: 'Filler', line: 'Line', green: 'Greenery' } };
 })();

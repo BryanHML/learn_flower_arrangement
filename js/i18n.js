@@ -14,7 +14,7 @@
   both(Flowers.ROLES, ZH.roles);
   Flowers.list.forEach(f => both(f, { ...ZH.flowers[f.id], pets: [f.pets[0], ZH.flowers[f.id].pets] }));
   Vases.list.forEach(v => both(v, { name: ZH.vases[v.id] }));
-  Vases.walls.forEach(w => both(w, { name: ZH.walls[w.id] }));
+  Scenes.list.forEach(s => both(s, { name: ZH.scenes[s.id] }));
   Vases.mixes.forEach(m => both(m, { name: ZH.mixes[m.id] }));
   Lessons.forEach(l => { const z = ZH.lessons[l.id]; both(l, { name: z.name, about: z.about }); l.steps.forEach((s, i) => both(s, z.steps[i])); });
   Object.entries(Sources.list).forEach(([id, s]) => both(s, { name: ZH.sources[id][0], kind: ZH.sources[id][1] }));
@@ -30,10 +30,10 @@
       swaps.forEach(([o, en, zh]) => Object.assign(o, lang === 'zh' ? zh : en));
       texts.forEach(([e, s]) => { e.textContent = T(s); }); attrs.forEach(([e, a, s]) => e.setAttribute(a, T(s)));
     },
-    listOf(a, or) {
+    listOf(a) {
       if (a.length < 2) return a.join('');
       const last = a[a.length - 1], rest = a.slice(0, -1);
-      return lang === 'zh' ? rest.join('、') + (or ? '或' : '和') + last : rest.join(', ') + (or ? ' or ' : ' and ') + last;
+      return lang === 'zh' ? rest.join('、') + '和' + last : rest.join(', ') + ' and ' + last;
     }
   };
 })();
